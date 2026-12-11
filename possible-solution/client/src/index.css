@@ -19,12 +19,28 @@
     background-color: var(--obsidian-black);
     color: var(--frost-white);
     font-family: var(--font-sans);
+    scroll-padding-top: 4rem;
   }
 
   body {
     overflow-x: hidden;
     background-color: var(--obsidian-black);
+    min-height: 100vh;
+    min-height: 100svh;
   }
+}
+
+.portfolio-section {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.portfolio-top-nav {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.portfolio-top-nav__menu {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .font-display {
