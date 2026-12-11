@@ -118,6 +118,10 @@ export default function App() {
   useEffect(() => {
     const mount = canvasMountRef.current;
     if (!mount) return;
+    if (window.innerWidth < 768) {
+      setWebglFallback(true);
+      return;
+    }
 
     try {
       const world = new KingdomWorld(mount, {
