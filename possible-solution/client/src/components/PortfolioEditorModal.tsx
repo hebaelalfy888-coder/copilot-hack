@@ -256,7 +256,7 @@ export const PortfolioEditorModal: React.FC<PortfolioEditorModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: STUDIO_EASE }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04080d]/86 p-4 sm:p-6 overflow-y-auto"
+          className="portfolio-modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#04080d]/86 p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="editor-modal-title"
@@ -266,7 +266,7 @@ export const PortfolioEditorModal: React.FC<PortfolioEditorModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.36, ease: STUDIO_EASE }}
-            className="obsidian-panel relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl p-5 sm:p-8 text-[#f1f8fc]"
+            className="portfolio-modal-panel obsidian-panel relative w-full max-w-4xl rounded-xl p-5 sm:p-8 text-[#f1f8fc]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#c8d6e2]/14 pb-4">
               <div>

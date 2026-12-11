@@ -96,6 +96,7 @@ export default function App() {
   const [cinemaMode, setCinemaMode] = useState(false);
   const [webglFallback, setWebglFallback] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const [profilePhotoFailed, setProfilePhotoFailed] = useState(false);
 
   useEffect(() => {
@@ -262,13 +263,32 @@ export default function App() {
 
   const handleCopyEmail = async () => {
     worldRef.current?.triggerRobotReaction('wave');
+    let copied = false;
+
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
+      copied = true;
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = profile.email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        textarea.remove();
+      }
     }
+
+    setCopiedEmail(copied);
+    setCopyFailed(!copied);
+    if (copied) window.setTimeout(() => setCopiedEmail(false), 2200);
   };
 
   const safeFocusedProjectIdx =
@@ -300,9 +320,10 @@ export default function App() {
       {/* Full-Viewport 3D Three.js World */}
       <div
         ref={canvasMountRef}
-        className="fixed inset-0 z-0 h-full w-full"
+        className="portfolio-world-canvas fixed inset-0 z-0 h-full w-full"
         aria-hidden="true"
       />
+      <div className="portfolio-mobile-backdrop" aria-hidden="true" />
 
       {/* Minimal obsidian & icy-slate studio fallback if WebGL is unavailable */}
       {webglFallback && (
@@ -1230,12 +1251,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
+                    aria-live="polite"
+                    title={copyFailed ? 'Copy was not available. Select the email address to copy it.' : undefined}
                     className="inline-flex items-center gap-2.5 rounded-full border border-[#c8d6e2]/24 bg-[#0a121c]/90 px-6 py-3.5 font-mono-tech text-xs tracking-[0.08em] text-[#f1f8fc] hover:border-[#29c9e8] hover:text-white transition-colors min-h-[48px]"
                   >
-                    {copiedEmail ? (
+                    {copiedEmail || copyFailed ? (
                       <>
-                        <Check className="w-4 h-4 text-[#80dfff]" />
-                        <span>Email Copied</span>
+                        {copiedEmail && <Check className="w-4 h-4 text-[#80dfff]" />}
+                        <span>{copiedEmail ? 'Email Copied' : 'Copy Unavailable'}</span>
                       </>
                     ) : (
                       <>
