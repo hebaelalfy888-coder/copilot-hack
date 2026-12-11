@@ -6,26 +6,14 @@ import {
   Copy,
   EyeOff,
   Mail,
-  Pencil,
-  Plus,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import {
-  CertificateItem,
-  DEFAULT_PORTFOLIO_DATA,
-  loadPortfolioData,
-  PortfolioProfile,
-  ProjectPortalItem,
-  resetPortfolioData,
-  savePortfolioData,
-} from './data/portfolioData';
+import { DEFAULT_PORTFOLIO_DATA } from './data/portfolioData';
 import { KingdomSectionId, KingdomWorld, ProjectedAnchor } from './three/KingdomWorld';
 import { TopNav } from './components/TopNav';
 import { FourPointStar, HeroOrbitalFlourish } from './components/CelestialOrnaments';
 import { ProjectPortalModal } from './components/ProjectPortalModal';
 import { CertificateModal } from './components/CertificateModal';
-import { EditorTabId, PortfolioEditorModal } from './components/PortfolioEditorModal';
 import {
   CertificateCard3D,
   MagneticAction,
@@ -83,7 +71,7 @@ export default function App() {
   const skillAnchorRefs = useRef<Array<HTMLButtonElement | null>>([null, null, null, null]);
   const projectAnchorRefs = useRef<Array<HTMLButtonElement | null>>([null, null, null, null]);
 
-  const [profile, setProfile] = useState<PortfolioProfile>(() => loadPortfolioData());
+  const profile = DEFAULT_PORTFOLIO_DATA;
   const [activeSection, setActiveSection] = useState<KingdomSectionId>('hero');
   const [activeSkillIdx, setActiveSkillIdx] = useState<number>(0);
   const [focusedProjectIdx, setFocusedProjectIdx] = useState<number>(0);
@@ -91,22 +79,11 @@ export default function App() {
   const [selectedProjectIdx, setSelectedProjectIdx] = useState<number | null>(null);
   const [showcaseTab, setShowcaseTab] = useState<'projects' | 'certificates'>('projects');
   const [selectedCertificateIdx, setSelectedCertificateIdx] = useState<number | null>(null);
-  const [editorOpen, setEditorOpen] = useState(false);
-  const [editorTab, setEditorTab] = useState<EditorTabId>('profile');
   const [cinemaMode, setCinemaMode] = useState(false);
   const [webglFallback, setWebglFallback] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const [profilePhotoFailed, setProfilePhotoFailed] = useState(false);
-
-  useEffect(() => {
-    setProfilePhotoFailed(false);
-  }, [profile.profilePhotoUrl]);
-
-  const openEditorOn = useCallback((tab: EditorTabId) => {
-    setEditorTab(tab);
-    setEditorOpen(true);
-  }, []);
 
   const handleProjectAnchorsUpdate = useCallback(
     (skillAnchors: ProjectedAnchor[], projectAnchors: ProjectedAnchor[]) => {
@@ -210,7 +187,6 @@ export default function App() {
       } else if (e.key === 'Escape') {
         setSelectedProjectIdx(null);
         setSelectedCertificateIdx(null);
-        setEditorOpen(false);
         setCinemaMode(false);
       }
     };
@@ -225,41 +201,6 @@ export default function App() {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
-
-  const handleSaveProfile = (next: PortfolioProfile) => {
-    setProfile(next);
-    savePortfolioData(next);
-  };
-
-  const handleResetProfile = () => {
-    const reset = resetPortfolioData();
-    setProfile(reset);
-  };
-
-  const handleSaveProject = (updated: ProjectPortalItem) => {
-    const nextProjects = profile.projects.map((p) => (p.id === updated.id ? updated : p));
-    const nextProfile = { ...profile, projects: nextProjects };
-    handleSaveProfile(nextProfile);
-  };
-
-  const handleDeleteProject = (id: string) => {
-    const nextProjects = profile.projects.filter((p) => p.id !== id);
-    handleSaveProfile({ ...profile, projects: nextProjects });
-    setSelectedProjectIdx(null);
-    setFocusedProjectIdx((prev) => Math.max(0, Math.min(prev, nextProjects.length - 1)));
-  };
-
-  const handleSaveCertificate = (updated: CertificateItem) => {
-    const nextCerts = profile.certificates.map((c) => (c.id === updated.id ? updated : c));
-    const nextProfile = { ...profile, certificates: nextCerts };
-    handleSaveProfile(nextProfile);
-  };
-
-  const handleDeleteCertificate = (id: string) => {
-    const nextCerts = profile.certificates.filter((c) => c.id !== id);
-    handleSaveProfile({ ...profile, certificates: nextCerts });
-    setSelectedCertificateIdx(null);
-  };
 
   const handleCopyEmail = async () => {
     worldRef.current?.triggerRobotReaction('wave');
@@ -653,14 +594,6 @@ export default function App() {
                 <p className="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#80dfff]">
                   01 / About
                 </p>
-                <button
-                  type="button"
-                  onClick={() => openEditorOn('profile')}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#c8d6e2]/80 hover:text-[#f1f8fc] underline decoration-[#c8d6e2]/30 underline-offset-4 transition-colors min-h-[36px]"
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                  <span>Edit Bio</span>
-                </button>
               </motion.div>
 
               <motion.div
@@ -827,15 +760,6 @@ export default function App() {
                     );
                   })}
 
-                  <button
-                    type="button"
-                    onClick={() => openEditorOn('skills')}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#c8d6e2]/20 bg-[#0a121c]/85 px-3.5 py-2 text-xs text-[#c8d6e2]/80 hover:border-[#29c9e8] hover:text-[#f1f8fc] transition-colors min-h-[40px]"
-                    aria-label="Edit skills"
-                  >
-                    <Pencil className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Edit</span>
-                  </button>
                 </div>
               </div>
 
@@ -895,18 +819,10 @@ export default function App() {
                           ))}
                         </ul>
                       ) : (
-                        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dashed border-[#c8d6e2]/20 bg-[#0a121c]/75 px-5 py-4">
+                        <div className="rounded-xl border border-dashed border-[#c8d6e2]/20 bg-[#0a121c]/75 px-5 py-4">
                           <p className="text-sm text-[#c8d6e2]/80">
-                            No skills added under <strong className="text-[#f1f8fc]">{activeSkillGroup.title}</strong> yet.
+                            No skills are listed under <strong className="text-[#f1f8fc]">{activeSkillGroup.title}</strong> yet.
                           </p>
-                          <button
-                            type="button"
-                            onClick={() => openEditorOn('skills')}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#29c9e8]/60 bg-[#0e4e66]/50 px-4 py-2 text-xs text-[#f1f8fc] hover:bg-[#136c8a] transition-colors min-h-[36px]"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                            <span>Add Skills</span>
-                          </button>
                         </div>
                       )}
                     </div>
@@ -1028,25 +944,7 @@ export default function App() {
                           </button>
                         </MagneticAction>
                       )}
-
-                      <button
-                        type="button"
-                        onClick={() => openEditorOn('projects')}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#c8d6e2]/20 bg-[#0a121c]/85 px-4 py-2 text-xs text-[#c8d6e2]/80 hover:border-[#29c9e8] hover:text-[#f1f8fc] transition-colors min-h-[40px]"
-                      >
-                        <Pencil className="w-3.5 h-3.5" />
-                        <span>Manage Projects</span>
-                      </button>
                     </>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => openEditorOn('certificates')}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#c8d6e2]/20 bg-[#0a121c]/85 px-4 py-2 text-xs text-[#c8d6e2]/80 hover:border-[#29c9e8] hover:text-[#f1f8fc] transition-colors min-h-[40px]"
-                    >
-                      <Pencil className="w-3.5 h-3.5" />
-                      <span>Manage Certificates</span>
-                    </button>
                   )}
                 </div>
               </div>
@@ -1092,16 +990,8 @@ export default function App() {
                       className="rounded-xl border border-dashed border-[#c8d6e2]/22 bg-[#0a121c]/80 p-8 text-center"
                     >
                       <p className="text-sm text-[#c8d6e2]/80">
-                        No projects added yet. Add your first Computer Science project anytime.
+                        No projects are listed yet.
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => openEditorOn('projects')}
-                        className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#116b85] px-5 py-2.5 text-xs font-medium text-[#f1f8fc] hover:bg-[#1788a8] transition-colors"
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>Add First Project</span>
-                      </button>
                     </motion.div>
                   )
                 ) : profile.certificates.length > 0 ? (
@@ -1134,16 +1024,8 @@ export default function App() {
                     className="rounded-xl border border-dashed border-[#c8d6e2]/22 bg-[#0a121c]/80 p-8 text-center"
                   >
                     <p className="text-sm text-[#c8d6e2]/80">
-                      No certificates listed yet. Upload your Cisco certificate or any completed coursework.
+                      No certificates are listed yet.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => openEditorOn('certificates')}
-                      className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#116b85] px-5 py-2.5 text-xs font-medium text-[#f1f8fc] hover:bg-[#1788a8] transition-colors"
-                    >
-                      <Plus className="w-4 h-4" />
-                      <span>Add Certificate</span>
-                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -1281,11 +1163,9 @@ export default function App() {
                   const hasHref = Boolean(link.href && link.href.trim());
                   if (!hasHref) {
                     return (
-                      <button
+                      <span
                         key={link.id}
-                        type="button"
-                        onClick={() => openEditorOn('contact')}
-                        className="group relative inline-flex min-w-0 max-w-full items-center gap-2 text-[#c8d6e2]/80 hover:text-[#f1f8fc] transition-colors py-1"
+                        className="group relative inline-flex min-w-0 max-w-full items-center gap-2 text-[#c8d6e2]/80 py-1"
                       >
                         <span className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#80dfff] group-hover:text-[#f1f8fc]">
                           {link.label}
@@ -1296,7 +1176,7 @@ export default function App() {
                         <span className="underline decoration-dashed decoration-[#c8d6e2]/28 underline-offset-4 group-hover:decoration-[#29c9e8]">
                           {link.value}
                         </span>
-                      </button>
+                      </span>
                     );
                   }
                   return (
@@ -1327,14 +1207,7 @@ export default function App() {
               <span>
                 © {new Date().getFullYear()} {profile.name} · {profile.role}
               </span>
-              <div className="flex items-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => openEditorOn('profile')}
-                  className="hover:text-[#f1f8fc] transition-colors"
-                >
-                  Customize Content
-                </button>
+              <div className="flex items-center">
                 <button
                   type="button"
                   onClick={() => navigateToSection('hero')}
@@ -1352,24 +1225,11 @@ export default function App() {
       <ProjectPortalModal
         project={selectedProject}
         onClose={() => setSelectedProjectIdx(null)}
-        onSaveProject={handleSaveProject}
-        onDeleteProject={handleDeleteProject}
       />
 
       <CertificateModal
         certificate={selectedCertificate}
         onClose={() => setSelectedCertificateIdx(null)}
-        onSaveCertificate={handleSaveCertificate}
-        onDeleteCertificate={handleDeleteCertificate}
-      />
-
-      <PortfolioEditorModal
-        open={editorOpen}
-        initialTab={editorTab}
-        profile={profile ?? DEFAULT_PORTFOLIO_DATA}
-        onClose={() => setEditorOpen(false)}
-        onSave={handleSaveProfile}
-        onReset={handleResetProfile}
       />
     </div>
     </MotionConfig>
