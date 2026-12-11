@@ -244,6 +244,7 @@ export class KingdomWorld {
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enabled = false;
+    this.renderer.domElement.style.touchAction = 'auto';
     this.controls.enableDamping = !this.isSoftwareGl;
     this.controls.dampingFactor = 0.05;
     this.controls.maxDistance = 120;
@@ -662,6 +663,7 @@ export class KingdomWorld {
   public setCinemaMode(enabled: boolean): void {
     this.cinemaMode = enabled;
     this.controls.enabled = enabled;
+    this.renderer.domElement.style.touchAction = enabled ? 'none' : 'auto';
     if (enabled) {
       this.controls.target.copy(_curLook);
       this.controls.update();

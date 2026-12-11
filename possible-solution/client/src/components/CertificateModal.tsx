@@ -81,7 +81,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.28, ease: STUDIO_EASE }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04080d]/85 p-4 sm:p-6 overflow-y-auto"
+          className="portfolio-modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#04080d]/85 p-4 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="certificate-modal-title"
@@ -91,7 +91,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.975 }}
             transition={{ duration: 0.42, ease: STUDIO_EASE }}
-            className="obsidian-panel relative w-full max-w-3xl rounded-xl p-6 sm:p-10 text-[#f1f8fc]"
+            className="portfolio-modal-panel obsidian-panel relative w-full max-w-3xl rounded-xl p-6 sm:p-10 text-[#f1f8fc]"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#c8d6e2]/14 pb-5">
               <div>
