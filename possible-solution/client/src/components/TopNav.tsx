@@ -33,7 +33,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-gradient-to-b from-[#080d14]/92 via-[#080d14]/65 to-transparent">
+    <header className="portfolio-top-nav fixed top-0 left-0 right-0 z-40 bg-gradient-to-b from-[#080d14]/92 via-[#080d14]/65 to-transparent">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-8 lg:px-12">
         {/* Zone 1: Single-element brand wordmark */}
         <button
@@ -109,7 +109,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Compact mobile navigation drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#c8d6e2]/14 bg-[#080d14]/96 px-6 py-4">
+        <div className="portfolio-top-nav__menu md:hidden border-t border-[#c8d6e2]/14 bg-[#080d14]/96 px-6 py-4">
           <nav className="flex flex-col gap-2" aria-label="Mobile sections">
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.id;

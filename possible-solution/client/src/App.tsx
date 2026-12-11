@@ -497,7 +497,7 @@ export default function App() {
            ================================================================ */}
         <section
           id="hero"
-          className="relative flex min-h-screen items-center px-6 pt-24 pb-20 sm:px-12 lg:px-20"
+          className="portfolio-section relative flex min-h-screen items-center px-6 pt-24 pb-20 sm:px-12 lg:px-20"
         >
           <div className="mx-auto w-full max-w-7xl">
             <motion.div
@@ -530,7 +530,7 @@ export default function App() {
                     },
                   }}
                   className="font-display text-celestial-silver font-bold uppercase tracking-[-0.03em] leading-[0.94] text-balance"
-                  style={{ fontSize: 'clamp(3rem, 6.8vw, 6.25rem)' }}
+                  style={{ fontSize: 'clamp(2.5rem, 6.8vw, 6.25rem)' }}
                 >
                   {profile.name}
                 </motion.h1>
@@ -607,7 +607,7 @@ export default function App() {
            ================================================================ */}
         <section
           id="about"
-          className="relative flex min-h-screen items-center px-6 py-24 sm:px-12 lg:px-20"
+          className="portfolio-section relative flex min-h-screen items-center px-6 py-24 sm:px-12 lg:px-20"
         >
           <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-3/5 folio-scrim-left" />
 
@@ -755,7 +755,7 @@ export default function App() {
            ================================================================ */}
         <section
           id="skills"
-          className="relative flex min-h-screen flex-col justify-end px-6 pt-28 pb-16 sm:px-12 lg:px-20"
+          className="portfolio-section relative flex min-h-screen flex-col justify-end px-6 pt-28 pb-16 sm:px-12 lg:px-20"
         >
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 folio-scrim-bottom" />
 
@@ -901,7 +901,7 @@ export default function App() {
            ================================================================ */}
         <section
           id="work"
-          className="relative flex min-h-screen flex-col justify-end px-6 pt-28 pb-16 sm:px-12 lg:px-20"
+          className="portfolio-section relative flex min-h-screen flex-col justify-end px-6 pt-28 pb-16 sm:px-12 lg:px-20"
         >
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 folio-scrim-bottom" />
 
@@ -1135,7 +1135,7 @@ export default function App() {
            ================================================================ */}
         <section
           id="contact"
-          className="relative flex min-h-screen flex-col justify-end px-6 pt-32 pb-10 sm:px-12 lg:px-20"
+          className="portfolio-section relative flex min-h-screen flex-col justify-end px-6 pt-32 pb-10 sm:px-12 lg:px-20"
         >
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 folio-scrim-bottom" />
 
@@ -1262,7 +1262,7 @@ export default function App() {
                         key={link.id}
                         type="button"
                         onClick={() => openEditorOn('contact')}
-                        className="group relative inline-flex items-center gap-2 text-[#c8d6e2]/80 hover:text-[#f1f8fc] transition-colors py-1"
+                        className="group relative inline-flex min-w-0 max-w-full items-center gap-2 text-[#c8d6e2]/80 hover:text-[#f1f8fc] transition-colors py-1"
                       >
                         <span className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#80dfff] group-hover:text-[#f1f8fc]">
                           {link.label}
@@ -1290,7 +1290,7 @@ export default function App() {
                       <span aria-hidden="true" className="text-[#29c9e8]">
                         /
                       </span>
-                      <span className="underline decoration-[#c8d6e2]/28 underline-offset-4 group-hover:decoration-[#29c9e8]">
+                      <span className="break-all sm:break-normal underline decoration-[#c8d6e2]/28 underline-offset-4 group-hover:decoration-[#29c9e8]">
                         {link.value}
                       </span>
                     </a>
