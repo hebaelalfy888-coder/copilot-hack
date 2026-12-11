@@ -945,7 +945,7 @@ export default function App() {
                         </MagneticAction>
                       )}
                     </>
-                  )}
+                  ) : null}
                 </div>
               </div>
 
