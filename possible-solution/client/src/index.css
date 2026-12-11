@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --obsidian-black: #080d14;
+    --obsidian-surface: #0e1724;
+    --arctic-blue: #80dfff;
+    --glacier-cyan: #29c9e8;
+    --liquid-silver: #c8d6e2;
+    --frost-white: #f1f8fc;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--obsidian-black);
+    color: var(--frost-white);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--obsidian-black);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frost white to liquid chrome and arctic ice metallic headline gradient */
+.text-celestial-silver {
+  background: linear-gradient(180deg, #f1f8fc 0%, #c8d6e2 56%, #80dfff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted icy obsidian-glass panel surface */
+.obsidian-panel {
+  background: linear-gradient(
+    168deg,
+    rgba(16, 28, 43, 0.93) 0%,
+    rgba(8, 13, 20, 0.97) 100%
+  );
+  border: 1px solid rgba(128, 223, 255, 0.18);
+  box-shadow:
+    0 28px 70px -18px rgba(0, 0, 0, 0.92),
+    0 0 42px -18px rgba(41, 201, 232, 0.24),
+    inset 0 1px 0 rgba(241, 248, 252, 0.09);
+}
+
+/* Asymmetric obsidian-ice scrims ensuring high contrast over the 3D viewport */
+.folio-scrim-left {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 13, 20, 0.93) 0%,
+    rgba(10, 18, 28, 0.72) 62%,
+    rgba(8, 13, 20, 0) 100%
+  );
+}
+
+.folio-scrim-bottom {
+  background: linear-gradient(
+    0deg,
+    rgba(8, 13, 20, 0.96) 0%,
+    rgba(10, 18, 28, 0.76) 56%,
+    rgba(8, 13, 20, 0) 100%
+  );
+}
+
+/* Crisp liquid-silver & glacier-cyan hairline dividers */
+.celestial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 214, 226, 0.26) 50%,
+    transparent 100%
+  );
+}
+
+.celestial-rule-left {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(200, 214, 226, 0.36) 0%,
+    rgba(41, 201, 232, 0.34) 55%,
+    transparent 100%
+  );
+}
+
+/* Refined obsidian-ice scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080d14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 214, 226, 0.26);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(41, 201, 232, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
