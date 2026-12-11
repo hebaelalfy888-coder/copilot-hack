@@ -88,7 +88,7 @@ export interface PortfolioProfile {
   /** 4. SKILLS (ONLY ADD SKILLS YOU HAVE ENTERED YOURSELF) */
   skillGroups: SkillChamberGroup[];
 
-  /** 5. PROJECTS (ADD UNLIMITED PROJECTS, EDIT, OR REMOVE ANY TIME) */
+  /** 5. PROJECTS (EDIT THIS CONFIG TO UPDATE THE PUBLISHED PORTFOLIO) */
   projects: ProjectPortalItem[];
 
   /** 6. CERTIFICATES & COURSES */
@@ -166,7 +166,7 @@ export const PORTFOLIO_CONFIG: PortfolioProfile = {
   ],
 
   /* ------------------------------------------------------------------------
-     5. PROJECTS (EMPTY EDITABLE PLACEHOLDERS — ADD UNLIMITED PROJECTS)
+     5. PROJECTS (EDIT THIS CONFIGURATION TO UPDATE THE PUBLISHED PORTFOLIO)
      ------------------------------------------------------------------------ */
   projects: [
     {
